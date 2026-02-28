@@ -162,12 +162,17 @@ async function main() {
     // Now safe to log after connection established
     logger.info('MCP server started successfully');
     
-    // Attempt to connect to Unity
-    try {
-      await unityConnection.connect();
-    } catch (error) {
-      logger.error('Initial Unity connection failed:', error.message);
-      logger.info('Unity connection will retry automatically');
+    // Check if we should skip Unity connection for local testing
+    if (process.env.DISABLE_UNITY_CONNECTION === "true") {
+      logger.info("Unity connection disabled via DISABLE_UNITY_CONNECTION env var");
+    } else {
+      // Attempt to connect to Unity
+      try {
+        await unityConnection.connect();
+      } catch (error) {
+        logger.error('Initial Unity connection failed:', error.message);
+        logger.info('Unity connection will retry automatically');
+      }
     }
     
     // Handle shutdown
